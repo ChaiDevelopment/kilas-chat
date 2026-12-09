@@ -1,0 +1,24 @@
+{
+  "name": "Kilas Chat: Rekap Chat WhatsApp",
+  "short_name": "Kilas Chat",
+  "description": "Rekap lucu chat WhatsApp kamu. Diproses di HP kamu sendiri.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#1b1035",
+  "theme_color": "#1b1035",
+  "lang": "id",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "share_target": {
+    "action": "/share",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "files": [ { "name": "chat", "accept": ["text/plain", ".txt", "application/zip", ".zip", "application/octet-stream"] } ]
+    }
+  }
+}

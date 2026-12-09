@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kilas Chat: Rekap Lucu Chat WhatsApp Kamu</title>
+<meta name="description" content="Siapa paling bawel, paling fast respon, paling sering begadang? Lihat rekap lucu chat WhatsApp kamu. Diproses di HP kamu sendiri, chat tidak diunggah ke mana pun.">
+<meta property="og:title" content="Kilas Chat: Rekap Lucu Chat WhatsApp Kamu">
+<meta property="og:description" content="Siapa paling bawel? Siapa paling fast respon? Bikin rekap chat kamu, lalu share ke story. Chat tidak diunggah ke mana pun.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1b1035">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="stylesheet" href="/style.css">
+<script src="/parser.js" defer></script>
+<script src="/zip.js" defer></script>
+<script src="/app.js" defer></script>
+</head>
+<body>
+<main class="home" id="home">
+  <header class="brand"><span class="logo">💬</span> Kilas<b>Chat</b></header>
+
+  <section class="hero">
+    <h1>Siapa yang paling <span class="hl">bawel</span> di chat kalian?</h1>
+    <p>Masukkan ekspor chat WhatsApp, lalu lihat rekap lucunya: si paling fast respon, si tukang begadang, emoji andalan, sampai berapa kali bilang "wkwk".</p>
+    <div class="cta">
+      <label class="btn big" for="file">📂 Pilih file chat</label>
+      <input type="file" id="file" accept=".txt,.zip,text/plain,application/zip" hidden>
+      <button class="btn ghost" id="demo" type="button">✨ Coba pakai contoh dulu</button>
+    </div>
+    <p class="privacy">🔒 <b>Chat kamu nggak kami baca.</b> Semua dihitung langsung di HP kamu dan tidak ada yang diunggah ke server.</p>
+    <p class="err" id="err" hidden></p>
+    <button class="btn install" id="install" type="button" hidden>📲 Pasang Kilas Chat di HP</button>
+  </section>
+
+  <section class="how">
+    <h2>Cara ambil file chat (1 menit)</h2>
+    <div class="tabs"><button class="on" data-os="android" type="button">Android</button><button data-os="ios" type="button">iPhone</button></div>
+    <ol data-os="android">
+      <li>Buka chat atau grup yang mau direkap di WhatsApp.</li>
+      <li>Ketuk <b>⋮</b> (titik tiga di kanan atas) → <b>Lainnya</b> → <b>Ekspor chat</b>.</li>
+      <li>Pilih <b>Tanpa media</b>.</li>
+      <li>Kalau Kilas Chat sudah dipasang, pilih <b>Kilas Chat</b> dan hasilnya langsung muncul. Kalau belum, simpan ke <b>File</b> atau Drive, lalu tekan "Pilih file chat" di atas.</li>
+    </ol>
+    <ol data-os="ios" hidden>
+      <li>Buka chat atau grup yang mau direkap di WhatsApp.</li>
+      <li>Ketuk <b>nama kontak/grup</b> di bagian atas → gulir ke bawah → <b>Ekspor Chat</b>.</li>
+      <li>Pilih <b>Tanpa Media</b>, lalu <b>Simpan ke File</b>.</li>
+      <li>Kembali ke sini, tekan "Pilih file chat", lalu pilih file ZIP yang tadi disimpan.</li>
+    </ol>
+    <p class="note">Nama menu bisa sedikit berbeda tergantung versi WhatsApp dan bahasa HP kamu.</p>
+  </section>
+
+  <section class="faq">
+    <h2>Pertanyaan</h2>
+    <details><summary>Chat saya aman?</summary><p>Aman. File chat dibaca oleh browser di HP kamu sendiri. Tidak ada yang dikirim ke server, tidak disimpan, dan tidak ada akun. Setelah halaman ditutup, semuanya hilang. Kamu bahkan bisa mematikan internet setelah halaman ini terbuka, dan Kilas Chat tetap jalan.</p></details>
+    <details><summary>Yang muncul di kartu share apa saja?</summary><p>Hanya angka dan nama di chat, misalnya jumlah pesan, jam paling rame, dan emoji favorit. Isi pesan tidak pernah ditampilkan di kartu share.</p></details>
+    <details><summary>Bisa untuk chat grup?</summary><p>Bisa. Untuk grup besar, peringkat menampilkan 5 orang teratas.</p></details>
+    <details><summary>Kenapa hasilnya beda sedikit dari perkiraan saya?</summary><p>WhatsApp hanya mengekspor sampai batas tertentu, dan pesan sistem, panggilan, serta media dihitung terpisah. Anggap saja ini rekap buat seru-seruan, bukan audit 😄</p></details>
+  </section>
+
+  <footer>Kilas Chat · Gratis, tanpa iklan · Tidak berafiliasi dengan WhatsApp atau Meta.<br>Dibuat oleh <a href="https://chai-portfolio.muhammad0chairul.workers.dev/" target="_blank" rel="noopener">Chai</a></footer>
+</main>
+
+<div class="loading" id="loading" hidden><div class="spin"></div><p>Lagi baca chat kalian…</p></div>
+
+<div class="story" id="story" hidden>
+  <div class="bars" id="bars"></div>
+  <button class="close" id="close" type="button" aria-label="Tutup">×</button>
+  <div class="slide" id="slide"></div>
+  <div class="tapzones"><button id="prev" type="button" aria-label="Sebelumnya"></button><button id="next" type="button" aria-label="Berikutnya"></button></div>
+</div>
+</body>
+</html>
