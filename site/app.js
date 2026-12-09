@@ -116,7 +116,7 @@
     if (s.deleted) rows.push(['Pesan yang ditarik 👀', fmt(s.deleted)]);
     if (rows.length) out.push({ bg: 'bg6', html: `<p class="kick">Fakta random</p><h2>Diam-diam ${kita}…</h2><div class="list">${rows.map(([a, b]) => `<div><span>${a}</span><span>${b}</span></div>`).join('')}</div>`,
       card: { kick: 'Fakta random', h2: `Diam-diam ${kita}…`, list: rows } });
-    out.push({ bg: 'bg0', final: true, html: `<div class="final" style="display:flex;flex-direction:column"><p class="kick">Selesai! Pilih kartu buat di-share</p><img id="cardimg" alt="Kartu Kilas Chat yang dipilih"><div class="thumbs act" id="thumbs" role="listbox" aria-label="Pilih kartu"></div><div class="acts act"><button class="btn" id="shareCard" type="button">📤 Bagikan kartu ini</button><button class="btn ghost" id="saveCard" type="button">⬇️ Simpan gambar</button><button class="btn ghost" id="again" type="button">🔁 Lihat lagi</button><button class="btn ghost" id="other" type="button">📂 Coba chat lain</button></div></div>` });
+    out.push({ bg: 'bg0', final: true, html: `<div class="final" style="display:flex;flex-direction:column"><p class="kick">Selesai! Pilih kartu buat di-share</p><img id="cardimg" alt="Kartu Kilas Chat yang dipilih"><div class="thumbs act" id="thumbs" role="listbox" aria-label="Pilih kartu"></div><div class="acts act"><button class="btn" id="shareCard" type="button">📤 Bagikan kartu ini</button><button class="btn ghost" id="saveCard" type="button">⬇️ Simpan gambar</button><button class="btn ghost" id="again" type="button">🔁 Lihat lagi</button><button class="btn ghost" id="other" type="button">📂 Coba chat lain</button><button class="btn ghost" id="copyLink" type="button">🔗 Salin link</button></div><p class="hint">💡 Mau link-nya bisa dipencet di IG Story? Pakai <b>stiker Link</b>. Link otomatis kami salin waktu kamu share.</p></div>` });
     return out;
   }
 
@@ -137,7 +137,7 @@
     document.querySelector('.tapzones').style.display = sl.final ? 'none' : '';
     $('#shareSlide').hidden = !!sl.final;
     [...$('#bars').children].forEach((b, i) => { b.className = i < idx ? 'done' : i === idx ? 'cur' : ''; });
-    if (sl.final) setupFinal();
+    if (sl.final) setupFinal(); else setTimeout(() => { if (slides[idx] === sl) cardFor(idx); }, 400);
   }
   const go = (d) => { const n = idx + d; if (n < 0 || n >= slides.length) return; idx = n; show(); };
   $('#next').addEventListener('click', () => go(1));
@@ -157,15 +157,41 @@
   }
   const cardName = (i) => 'kilas-chat-' + (slides[i].final ? 'rekap' : (slides[i].card.kick || 'kartu').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')) + '.png';
   const saveBlob = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); };
-  async function shareBlob(blob, name) {
+  const LINK = location.origin + '/';
+  let toastT = 0;
+  function toast(html, ms = 7000) {
+    const t = $('#toast'); t.innerHTML = html; t.hidden = false;
+    clearTimeout(toastT); toastT = setTimeout(() => (t.hidden = true), ms);
+  }
+  $('#toast').addEventListener('click', () => ($('#toast').hidden = true));
+  async function copyLink() {
+    try { await navigator.clipboard.writeText(LINK); return true; } catch (e) { /* lanjut ke cara lama */ }
+    try {
+      const ta = document.createElement('textarea'); ta.value = LINK; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;opacity:0;top:0';
+      document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); return ok;
+    } catch (e) { return false; }
+  }
+  const STICKER = 'Di <b>IG Story</b>, tulisan di gambar nggak bisa dipencet. Tambahkan <b>stiker Link</b> 🔗 lalu tempel, biar temanmu bisa langsung buka.';
+  // salin link DULUAN (masih dalam ketukan pengguna), baru tunggu gambarnya
+  async function shareBlob(blobP, name) {
+    const cp = copyLink();
+    const blob = await blobP;
     const f = new File([blob], name, { type: 'image/png' });
-    if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], text: 'Rekap chat kami 😂 Bikin punyamu: ' + location.origin }); } catch (e) { /* dibatalkan */ } }
-    else saveBlob(blob, name);
+    const copied = await cp;
+    const head = copied ? '✅ <b>Link Kilas Chat sudah disalin.</b><br>' : '🔗 Link: <b>' + esc(location.host) + '</b><br>';
+    if (navigator.canShare && navigator.canShare({ files: [f] })) {
+      toast(head + STICKER, 9000);
+      try { await navigator.share({ files: [f], text: 'Rekap chat kami 😂 Bikin punyamu: ' + LINK }); } catch (e) { /* dibatalkan */ }
+      toast(head + STICKER, 9000);
+    } else {
+      saveBlob(blob, name);
+      toast('⬇️ <b>Gambar disimpan.</b> ' + (copied ? 'Link juga sudah disalin. ' : '') + STICKER, 9000);
+    }
   }
   $('#shareSlide').addEventListener('click', async (e) => {
     e.stopPropagation();
     const b = $('#shareSlide'), i = idx; b.disabled = true;
-    try { await shareBlob(await cardFor(i), cardName(i)); } finally { b.disabled = false; }
+    try { await shareBlob(cardFor(i), cardName(i)); } finally { b.disabled = false; }
   });
 
   async function setupFinal() {
@@ -179,10 +205,11 @@
     th.innerHTML = order.map((i) => `<button type="button" role="option" data-i="${i}" aria-label="${esc(slides[i].final ? 'Rekap' : slides[i].card.kick)}"><span class="ph ${slides[i].bg}"></span></button>`).join('');
     th.querySelectorAll('button').forEach((t) => t.addEventListener('click', () => pick(+t.dataset.i)));
     await pick(sel);
-    $('#shareCard').onclick = async () => shareBlob(await cardFor(sel), cardName(sel));
+    $('#shareCard').onclick = () => shareBlob(cardFor(sel), cardName(sel));
     $('#saveCard').onclick = async () => saveBlob(await cardFor(sel), cardName(sel));
     $('#again').onclick = () => { idx = 0; show(); };
     $('#other').onclick = () => { closeStory(); $('#file').click(); };
+    $('#copyLink').onclick = async () => toast(((await copyLink()) ? '✅ <b>Link sudah disalin.</b><br>' : '🔗 Link: <b>' + esc(location.host) + '</b><br>') + STICKER);
     for (const i of order) {
       if (!th.isConnected) return;
       const b = await cardFor(i);
