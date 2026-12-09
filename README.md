@@ -8,7 +8,7 @@ Rekap lucu chat WhatsApp: si paling bawel, si paling fast respon, si tukang bega
 - `site/`: website statis, langsung di-deploy.
   - `parser.js`: pembaca ekspor chat WhatsApp (Android/iPhone, bahasa Indonesia/Inggris, format tanggal DMY/MDY/YMD, AM/PM, multi-baris, media, pesan dihapus, pesan sistem) + statistik.
   - `zip.js`: pembaca ZIP mini (ekspor iPhone), memakai `DecompressionStream`.
-  - `app.js`: tampilan cerita, kartu share 1080×1920 (canvas), contoh chat fiktif.
+  - `app.js`: tampilan cerita, kartu share 1080×1920 (canvas) untuk setiap slide + kartu ringkasan; pengguna memilih kartu mana yang dibagikan, contoh chat fiktif.
   - `sw.js` + `manifest.webmanifest`: bisa dipasang sebagai aplikasi; di Android, Kilas Chat muncul di menu **Bagikan** saat "Ekspor chat" (Web Share Target).
 - `test/run.js`: tes pembaca dengan contoh chat fiktif (`node test/run.js`).
 
